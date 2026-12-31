@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b36">
+  <title>For Cinnamon Roll | 2027</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #173b36;
+      --deep: #102d2b;
+      --cream: #fff5df;
+      --paper: #fffaf0;
+      --ink: #263c35;
+      --coral: #e78369;
+      --gold: #efc779;
+      --sage: #a7c3a5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100svh;
+      margin: 0;
+      overflow-x: hidden;
+      color: var(--cream);
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(54, 105, 83, .55), transparent 49%),
+        radial-gradient(ellipse at 10% 100%, rgba(196, 115, 81, .14), transparent 35%),
+        linear-gradient(155deg, var(--night), var(--deep) 72%);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    body::before {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-image: radial-gradient(rgba(255, 245, 223, .42) .7px, transparent .7px);
+      background-size: 41px 41px;
+      content: "";
+      opacity: .13;
+      pointer-events: none;
+    }
+
+    #fireworks {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .page {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      min-height: 100svh;
+      grid-template-rows: auto 1fr auto;
+      padding: 28px clamp(20px, 5vw, 72px) 22px;
+    }
+
+    .topline, .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      color: rgba(255, 245, 223, .72);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .topline .mark { color: var(--gold); }
+    .footer { justify-content: center; letter-spacing: .06em; text-transform: none; }
+
+    main {
+      display: flex;
+      min-height: 0;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 38px 0 52px;
+      text-align: center;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--gold);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: clamp(42px, 7vw, 76px);
+      font-weight: 500;
+      line-height: 1;
+    }
+
+    h1 span { color: var(--coral); }
+
+    .intro {
+      margin: 16px 0 0;
+      color: rgba(255, 245, 223, .76);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+
+    .scene {
+      position: relative;
+      width: min(390px, 88vw);
+      height: 320px;
+      margin-top: 21px;
+      perspective: 1000px;
+    }
+
+    .letter {
+      position: absolute;
+      z-index: 1;
+      top: 17px;
+      left: 5%;
+      display: flex;
+      width: 90%;
+      height: 286px;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      padding: 34px 28px 25px;
+      border: 1px solid rgba(38, 60, 53, .12);
+      border-radius: 4px;
+      background: var(--paper);
+      box-shadow: 0 13px 35px rgba(0, 0, 0, .22);
+      color: var(--ink);
+      transform: translateY(92px) scale(.96);
+      visibility: hidden;
+      transition: transform 800ms cubic-bezier(.2, .75, .2, 1), height 500ms ease, visibility 0s linear 800ms;
+    }
+
+    .letter::before {
+      position: absolute;
+      inset: 11px;
+      border: 1px solid rgba(231, 131, 105, .35);
+      content: "";
+      pointer-events: none;
+    }
+
+    .close-card {
+      position: absolute;
+      z-index: 1;
+      top: 12px;
+      right: 14px;
+      display: grid;
+      width: 26px;
+      height: 26px;
+      place-items: center;
+      border: 1px solid rgba(38, 60, 53, .2);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      font: inherit;
+      font-size: 17px;
+      line-height: 1;
+    }
+
+    .close-card:focus-visible { outline: 2px solid var(--coral); outline-offset: 2px; }
+
+    .letter .letter-kicker {
+      margin: 0 0 8px;
+      color: #aa6857;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .17em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .letter h2 {
+      margin: 0 0 10px;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 27px;
+      font-weight: 500;
+      line-height: 1.08;
+    }
+
+    .letter p {
+      max-width: none;
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.55;
+    }
+
+    .letter .signoff {
+      margin-top: 10px;
+      color: #a95749;
+      font-family: "Fraunces", Georgia, serif;
+      font-size: 15px;
+      text-align: right;
+    }
+
+    .envelope {
+      position: absolute;
+      z-index: 2;
+      right: 0;
+      bottom: 14px;
+      left: 0;
+      width: 100%;
+      height: 190px;
+      border: 0;
+      padding: 0;
+      background: transparent;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border: 1px solid rgba(255, 245, 223, .24);
+      border-radius: 5px;
+      background: #d9866d;
+      box-shadow: 0 18px 38px rgba(0, 0, 0, .26);
+    }
+
+    .envelope-body::before, .envelope-body::after {
+      position: absolute;
+      bottom: -1px;
+      width: 0;
+      height: 0;
+      border-top: 94px solid transparent;
+      content: "";
+    }
+
+    .envelope-body::before {
+      left: 0;
+      border-right: 50% solid #e69b7c;
+      border-right-width: 195px;
+    }
+
+    .envelope-body::after {
+      right: 0;
+      border-left: 195px solid #d27a64;
+    }
+
+    .flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      border-top: 112px solid #f0ad84;
+      border-right: 195px solid transparent;
+      border-left: 195px solid transparent;
+      transform-origin: 50% 0;
+      transition: transform 600ms ease, filter 600ms ease;
+      z-index: 3;
+    }
+
+    .seal {
+      position: absolute;
+      z-index: 4;
+      top: 73px;
+      left: 50%;
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border: 1px solid rgba(255, 245, 223, .72);
+      border-radius: 50%;
+      background: #b94f4a;
+      color: #fff5df;
+      font-size: 17px;
+      transform: translateX(-50%);
+      transition: opacity 200ms ease;
+    }
+
+    .envelope-label {
+      position: absolute;
+      z-index: 5;
+      right: 0;
+      bottom: 17px;
+      left: 0;
+      color: rgba(255, 250, 240, .9);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      transition: opacity 200ms ease;
+    }
+
+    .scene.is-open .letter {
+      z-index: 4;
+      height: 286px;
+      transform: translateY(-15px) scale(1);
+      visibility: visible;
+      transition: transform 800ms cubic-bezier(.2, .75, .2, 1), height 500ms ease, visibility 0s;
+    }
+
+    .scene.is-open .flap { transform: rotateX(180deg); filter: brightness(.86); }
+    .scene.is-open .seal, .scene.is-open .envelope-label { opacity: 0; }
+
+    .envelope:focus-visible {
+      outline: 2px solid var(--gold);
+      outline-offset: 7px;
+      border-radius: 5px;
+    }
+
+    .hint {
+      min-height: 18px;
+      margin: -1px 0 0;
+      color: rgba(255, 245, 223, .67);
+      font-size: 12px;
+    }
+
+    @media (max-width: 480px) {
+      .page { padding: 22px 18px 18px; }
+      .topline, .footer { font-size: 9px; }
+      main { padding: 32px 0 42px; }
+      .intro { max-width: 290px; font-size: 14px; }
+      .scene { width: min(340px, 88vw); height: 314px; margin-top: 17px; }
+      .envelope { height: 166px; }
+      .flap { border-top-width: 98px; border-right-width: min(44vw, 170px); border-left-width: min(44vw, 170px); }
+      .envelope-body::before { border-right-width: min(44vw, 170px); border-top-width: 83px; }
+      .envelope-body::after { border-left-width: min(44vw, 170px); border-top-width: 83px; }
+      .seal { top: 63px; }
+      .letter { height: 286px; padding: 34px 18px 24px; }
+      .letter h2 { font-size: 21px; }
+      .letter p { font-size: 11px; line-height: 1.5; }
+      .letter .signoff { font-size: 13px; }
+      .scene.is-open .letter { height: 286px; transform: translateY(-13px) scale(1); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="page">
+    <header class="topline">
+      <span class="mark">A little New Year magic</span>
+      <span>December 31, 2026</span>
+    </header>
+
+    <main>
+      <p class="eyebrow">A new year, still my favorite person</p>
+      <h1>For my <span>Cinnamon Roll</span></h1>
+      <p class="intro">There’s one little thing I want you to open<br>before we welcome 2027.</p>
+
+      <div class="scene" id="scene">
+        <article class="letter" id="letter" aria-hidden="true">
+          <button class="close-card" id="close-card" type="button" aria-label="Close your New Year card">×</button>
+          <p class="letter-kicker">A note for the new year</p>
+          <h2>Dear Cinnamon Roll,</h2>
+          <p>Every year feels brighter with you in it. Thank you for being my favorite person, my soft place to land, and the sweetest part of my days. Here’s to more laughter, little adventures, and making lovely memories together in 2027.</p>
+          <p class="signoff">I love you and I love you more. ♡</p>
+        </article>
+        <button class="envelope" id="envelope" type="button" aria-label="Open your New Year card" aria-expanded="false" aria-controls="letter">
+          <span class="envelope-body"></span>
+          <span class="flap"></span>
+          <span class="seal" aria-hidden="true">♡</span>
+          <span class="envelope-label">Open your letter</span>
+        </button>
+      </div>
+      <p class="hint" id="hint" aria-live="polite">Tap the envelope to open it</p>
+    </main>
+
+    <footer class="footer"><span>Made with love, just for you</span><span aria-hidden="true">✦</span><span>Here’s to 2027</span></footer>
+  </div>
+
+  <script>
+    const scene = document.getElementById("scene");
+    const envelope = document.getElementById("envelope");
+    const closeCard = document.getElementById("close-card");
+    const letter = document.getElementById("letter");
+    const hint = document.getElementById("hint");
+    const canvas = document.getElementById("fireworks");
+    const context = canvas.getContext("2d");
+    const colors = ["#efc779", "#e78369", "#a7c3a5", "#fff5df"];
+    let particles = [];
+    let animationFrame = 0;
+
+    function resizeCanvas() {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = window.innerWidth * ratio;
+      canvas.height = window.innerHeight * ratio;
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+    }
+
+    function burst(x, y) {
+      for (let index = 0; index < 38; index += 1) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = 1 + Math.random() * 3.2;
+        particles.push({
+          x, y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 45 + Math.random() * 28,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animateFireworks() {
+      context.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter((particle) => particle.life > 0);
+      particles.forEach((particle) => {
+        particle.x += particle.vx;
+        particle.y += particle.vy;
+        particle.vy += 0.025;
+        particle.life -= 1;
+        context.globalAlpha = Math.min(particle.life / 24, 1);
+        context.fillStyle = particle.color;
+        context.beginPath();
+        context.arc(particle.x, particle.y, 2, 0, Math.PI * 2);
+        context.fill();
+      });
+      context.globalAlpha = 1;
+      if (particles.length) animationFrame = requestAnimationFrame(animateFireworks);
+      else animationFrame = 0;
+    }
+
+    function celebrate() {
+      cancelAnimationFrame(animationFrame);
+      particles = [];
+      const width = window.innerWidth;
+      const height = window.innerHeight;
+      burst(width * 0.2, height * 0.29);
+      burst(width * 0.78, height * 0.25);
+      burst(width * 0.5, height * 0.17);
+      animateFireworks();
+    }
+
+    function toggleCard() {
+      const isOpen = scene.classList.toggle("is-open");
+      envelope.setAttribute("aria-expanded", String(isOpen));
+      letter.setAttribute("aria-hidden", String(!isOpen));
+      hint.textContent = isOpen ? "A whole year of little moments, together." : "Tap the envelope to open it";
+      if (isOpen) celebrate();
+    }
+
+    envelope.addEventListener("click", toggleCard);
+    closeCard.addEventListener("click", toggleCard);
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+  </script>
+</body>
+</html>
